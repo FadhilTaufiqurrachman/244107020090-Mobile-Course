@@ -151,7 +151,7 @@ flowchart LR
 
 ### 1. Konfigurasi Berkas `.github/workflows/flutter-ci.yml`
 
-Berkas konfigurasi pipeline CI/CD Flutter ditempatkan di root repositori pada [`.github/workflows/flutter-ci.yml`](../../.github/workflows/flutter-ci.yml):
+Berkas konfigurasi pipeline CI/CD Flutter ditempatkan di root repositori pada [`.github/workflows/flutter-ci.yml`](../.github/workflows/flutter-ci.yml):
 
 ```yaml
 name: Flutter CI
@@ -409,7 +409,7 @@ Eksekusi pipeline otomatisasi dilakukan dengan alur terpadu:
 
 | Butir Tugas | Status | Bukti & Lokasi Implementasi |
 | :--- | :---: | :--- |
-| **1. Tambahkan workflow CI ke project Flutter Anda dengan format, analisis, dan test.** | ✅ **Selesai** | Dikonfigurasi pada [`.github/workflows/flutter-ci.yml`](../../.github/workflows/flutter-ci.yml) mencakup `dart format --output=none --set-exit-if-changed .`, `flutter analyze --fatal-infos`, dan `flutter test --coverage` yang menguji 56 skenario automated tests. |
+| **1. Tambahkan workflow CI ke project Flutter Anda dengan format, analisis, dan test.** | ✅ **Selesai** | Dikonfigurasi pada [`.github/workflows/flutter-ci.yml`](../.github/workflows/flutter-ci.yml) mencakup `dart format --output=none --set-exit-if-changed .`, `flutter analyze --fatal-infos`, dan `flutter test --coverage` yang menguji 56 skenario automated tests. |
 | **2. Bangun APK dan AAB serta simpan keduanya sebagai artefak.** | ✅ **Selesai** | Mengompilasi biner via `flutter build apk --release` dan `flutter build appbundle --release`, lalu diarsipkan ke storage GitHub via `actions/upload-artifact@v4` dengan nama arsip `android-builds` dan retensi 7 hari. |
 | **3. Jalankan workflow melalui pull request atau push ke branch utama; sertakan bukti hasil serta commit.** | ✅ **Selesai** | Workflow terpicu otomatis pada event `push` dan `pull_request` ke `[main, develop]` pada branch `feat/week-13-ci-cd-automation`, diverifikasi secara lokal dan terdokumentasi pada Bab 4 & Bab 6. |
 | **4. Dokumentasikan versi berikutnya, pemeriksaan yang dijalankan, dan risiko keamanan yang masih perlu ditangani.** | ✅ **Selesai** | Rencana versi berikutnya (`v1.1.0+2`), rincian 6 tahapan gerbang kualitas, dan mitigasi risiko keamanan (secrets isolation & `--dart-define` warning) terdokumentasi lengkap di Bab 5 README dan [`docs/ci-cd-pipeline-architecture.md`](docs/ci-cd-pipeline-architecture.md). |
@@ -451,7 +451,7 @@ Seluruh tangkapan layar bukti eksekusi pipeline GitHub Actions dan verifikasi lo
 | Nama Tampilan / Pengujian | Tangkapan Layar |
 | :--- | :--- |
 | **Ringkasan Eksekusi Pipeline CI/CD di GitHub Actions**<br>Menampilkan visual alur kerja "Flutter CI" dengan status centang hijau (*Success*) pada seluruh tahapan job `test-and-build`. | ![Pipeline Run Overview](./Screenshots/pipeline-run-overview.png) |
-| **Rincian Eksekusi Gerbang Kualitas (CI Steps Detail)**<br>Log rincian keberhasilan langkah `Verify format`, `Analyze project source`, dan eksekusi `flutter test --coverage` (56/56 lulus). | ![CI Steps Detail](./Screenshots/ci-steps-detail.png) |
+| **Rincian Eksekusi Gerbang Kualitas (CI Steps Detail)**<br>Log rincian keberhasilan langkah `Check code formatting`, `Analyze project source`, dan eksekusi `flutter test --coverage` (56/56 lulus). | ![CI Steps Detail](./Screenshots/ci-steps-detail.png) |
 | **Penyimpanan Artefak Rilis APK & AAB (Artifacts)**<br>Halaman detail workflow run pada tab Actions yang menampilkan artefak `android-builds` berisikan file biner APK dan AAB siap unduh. | ![Artifacts Download](./Screenshots/artifact-download.png) |
 | **Verifikasi Mesin Lokal (Format, Analyze & Coverage)**<br>Bukti eksekusi lokal di PowerShell: `dart format` (0 changed), `flutter analyze` (0 issues), dan 56/56 automated tests lolos 100%. | ![Local Verification](./Screenshots/local-verification-results.png) |
 
